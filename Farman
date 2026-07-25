@@ -1,0 +1,137 @@
+# -*- coding: utf-8 -*-
+# Decompiled from Python 3.12 bytecode
+import os
+import re
+import time
+import uuid
+import hashlib
+import random
+import string
+import requests
+import sys
+import json
+import urllib
+from bs4 import BeautifulSoup
+from random import randint as rr
+from concurrent.futures import ThreadPoolExecutor as tred
+from os import system
+from datetime import datetime
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+import os
+import sys
+import subprocess
+import shutil
+import time
+
+# Your WhatsApp group link
+channel_link = ""
+
+# Valid keys (cleaned - no trailing space)
+approved_keys = [
+    "KING"
+]
+
+# ANSI color codes
+GREEN = "\033[1;32m"
+RESET = "\033[0m"
+
+# Optional: max attempts and cooldown
+MAX_ATTEMPTS = 3
+COOLDOWN_SECONDS = 8
+
+def clear_screen():
+    os.system("clear")
+
+def open_link(url):
+    # prefer termux-open-url, fallback to xdg-open, then Android intent
+    if shutil.which("termux-open-url"):
+        subprocess.run(["termux-open-url", url], check=False)
+    elif shutil.which("xdg-open"):
+        subprocess.run(["xdg-open", url], check=False)
+    else:
+        subprocess.run(["am", "start", "-a", "android.intent.action.VIEW", "-d", url], check=False)
+
+def normalize(s):
+    """
+    Normalize string for comparison:
+    - strip leading/trailing whitespace
+    - collapse multiple internal spaces to single
+    - lower-case for case-insensitive compare
+    """
+    if s is None:
+        return ""
+    return " ".join(s.split()).lower()
+
+# Prepare a set of normalized approved keys for fast compare
+approved_normalized = { normalize(k) for k in approved_keys }
+
+def first_step():
+    clear_screen()
+    print("━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━")
+    print(f"        {GREEN}🔒 Script Locked FAS 🔒{RESET}")
+    print("━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n")
+    print(f"{GREEN} THIS TOOL IS PAID ✅ {RESET}\n")
+    print("Please open the admin/channel on WhatsApp first and then get the key.\n")
+    print(f"Channel link")
+
+    if not (channel_link.startswith("http://") or channel_link.startswith("https://")):
+        print("Invalid link format — URL must start with http/https.")
+    else:
+        try:
+            open_link(channel_link)
+            print("Tried to open the channel. If WhatsApp doesn't open automatically, check manually.")
+        except Exception as e:
+            print(f"Error while opening link: {e}")
+
+    input("\nPress Enter when you're ready...")
+
+def check_key():
+    attempts = 0
+    while attempts < MAX_ATTEMPTS:
+        # VISIBLE input now (not hidden)
+        user_key = input("\nEnter your key (visible): ")
+        user_norm = normalize(user_key)
+        if user_norm in approved_normalized:
+            print(f"\n{GREEN}Key approved! Script is running...{RESET}\n")
+            return True
+        else:
+            attempts += 1
+            remaining = MAX_ATTEMPTS - attempts
+            print(f"\n{GREEN}Invalid key! Attempts left: {remaining}{RESET}")
+    # cooldown then exit
+    print(f"\n[!] Too many wrong attempts. Wait {COOLDOWN_SECONDS} seconds.")
+    time.sleep(COOLDOWN_SECONDS)
+    sys.exit(1)
+
+if __name__ == "__main__":
+    first_step()
+    check_key()
+    # ---------- main tool starts here ----------
+    print(">>> Tool Successfully Unlocked <<<")
+    # place your main code below
+
+
+
+# Ensure required modules are installed
+modules = ['requests', 'urllib3', 'mechanize', 'rich']
+for module in modules:
+    try:
+        __import__(module)
+    except ImportError:
+        os.system(f'pip install {module}')
+
+# Suppress InsecureRequestWarning
+from requests.exceptions import ConnectionError
+from requests import api, models, sessions
+requests.urllib3.disable_warnings()
+
+
+# Initial setup and promotion
+os.system('clear')
+print(' \x1b[38;5;46mFASX SERVER LOADING....')
+os.system('xdg-open ')
+os.system('pip uninstall requests chardet urllib3 idna certifi -y;pip install chardet urllib3 idna certifi requests')
+os.system('pip install httpx pip install beautifulsoup4')
+os.system('xdg-open ')
+print('loading Mod
